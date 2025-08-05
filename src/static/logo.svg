@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 渐变定义 -->
+        <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+        </linearGradient>
+
+        <linearGradient id="secondaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+        </linearGradient>
+
+        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+
+    <!-- 背景圆形 -->
+    <circle cx="60" cy="60" r="55" fill="url(#primaryGradient)" stroke="white" stroke-width="2" />
+
+    <!-- 购物袋主体 -->
+    <path d="M35 45 L35 75 Q35 85 45 85 L75 85 Q85 85 85 75 L85 45 Z" fill="url(#secondaryGradient)" stroke="white"
+        stroke-width="1.5" />
+
+    <!-- 购物袋手柄 -->
+    <path d="M45 45 Q60 35 75 45" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" />
+
+    <!-- 购物袋内部装饰 -->
+    <rect x="40" y="50" width="40" height="30" fill="url(#accentGradient)" opacity="0.3" rx="2" />
+
+    <!-- 字母E -->
+    <g transform="translate(50, 55)">
+        <path d="M0 0 L15 0 M0 0 L0 20 M0 10 L12 10 M0 20 L15 20" stroke="white" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- 装饰性圆点 -->
+    <circle cx="25" cy="25" r="3" fill="white" opacity="0.8" />
+    <circle cx="95" cy="25" r="2" fill="white" opacity="0.6" />
+    <circle cx="25" cy="95" r="2" fill="white" opacity="0.6" />
+    <circle cx="95" cy="95" r="3" fill="white" opacity="0.8" />
+</svg>

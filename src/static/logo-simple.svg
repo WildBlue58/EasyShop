@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="simpleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+
+    <!-- 背景圆形 -->
+    <circle cx="32" cy="32" r="30" fill="url(#simpleGradient)" />
+
+    <!-- 购物袋 -->
+    <path d="M20 24 L20 40 Q20 44 24 44 L40 44 Q44 44 44 40 L44 24 Z" fill="white" opacity="0.9" />
+
+    <!-- 购物袋手柄 -->
+    <path d="M24 24 Q32 20 40 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" />
+
+    <!-- 字母E -->
+    <g transform="translate(26, 28)">
+        <path d="M0 0 L12 0 M0 0 L0 12 M0 6 L10 6 M0 12 L12 12" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+    </g>
+</svg>
