@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>移动端登录页面设计</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        display: flex;
+        gap: 40px;
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      /* 移动端原型 */
+      .mobile-prototype {
+        width: 375px;
+        height: 667px;
+        background: #fff;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .phone-frame {
+        width: 100%;
+        height: 100%;
+        background: #000;
+        border-radius: 30px;
+        padding: 8px;
+        position: relative;
+      }
+
+      .phone-screen {
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* 登录页面样式 */
+      .login-container {
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        padding: 60px 30px 40px;
+        position: relative;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #667eea;
+        font-weight: bold;
+      }
+
+      .welcome-text {
+        color: #fff;
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 16px;
+      }
+
+      .login-form {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .input-group {
+        position: relative;
+      }
+
+      .input-field {
+        width: 100%;
+        padding: 18px 20px;
+        border: none;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        color: #fff;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .input-field::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .input-field:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 18px;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+        color: #667eea;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .login-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      .login-btn:active {
+        transform: translateY(-1px);
+      }
+
+      .forgot-password {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .forgot-link {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s ease;
+      }
+
+      .forgot-link:hover {
+        color: #fff;
+      }
+
+      .bottom-decoration {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 100px;
+        background: linear-gradient(
+          to top,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        border-radius: 30px 30px 0 0;
+      }
+
+      /* 设计说明样式 */
+      .design-notes {
+        flex: 1;
+        background: #fff;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        max-height: 667px;
+        overflow-y: auto;
+      }
+
+      .design-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .design-section {
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #667eea;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-icon {
+        width: 24px;
+        height: 24px;
+        background: #667eea;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .design-content {
+        color: #666;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .design-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .design-list li {
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .design-list li:before {
+        content: "✓";
+        color: #667eea;
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      .color-palette {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .color-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .color-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .color-name {
+        font-size: 12px;
+        color: #999;
+      }
+
+      /* 响应式设计 */
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .mobile-prototype {
+          width: 100%;
+          max-width: 375px;
+          margin: 0 auto;
+        }
+
+        .design-notes {
+          max-height: none;
+        }
+      }
+
+      /* 动画效果 */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .login-container {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .input-field,
+      .login-btn {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .input-field:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .input-field:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .login-btn {
+        animation-delay: 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 移动端原型 -->
+      <div class="mobile-prototype">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="login-container">
+              <div class="login-header">
+                <div class="logo">
+                  <div class="logo-icon">E</div>
+                </div>
+                <h1 class="welcome-text">欢迎回来</h1>
+                <p class="subtitle">请登录您的账户</p>
+              </div>
+
+              <form class="login-form">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="input-field"
+                    placeholder="请输入用户名/手机号"
+                    id="username"
+                  />
+                  <div class="input-icon">👤</div>
+                </div>
+
+                <div class="input-group">
+                  <input
+                    type="password"
+                    class="input-field"
+                    placeholder="请输入密码"
+                    id="password"
+                  />
+                  <div class="input-icon">🔒</div>
+                </div>
+
+                <button type="button" class="login-btn" onclick="handleLogin()">
+                  登录
+                </button>
+              </form>
+
+              <div class="forgot-password">
+                <a href="#" class="forgot-link">忘记密码？</a>
+              </div>
+
+              <div class="bottom-decoration"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设计说明 -->
+      <div class="design-notes">
+        <h1 class="design-title">移动端登录页面设计说明</h1>
+
+        <div class="design-section">
+          <h2 class="section-title">
+            <span class="section-icon">🎨</span>
+            设计理念
+          </h2>
+          <div class="design-content">
+            采用现代简约设计风格，注重用户体验。使用渐变背景营造视觉层次，毛玻璃效果增强现代感。整体设计遵循移动端交互习惯，确保操作便捷直观。
+          </div>
+        </div>
+
+        <div class="design-section">
+          <h2 class="section-title">
+            <span class="section-icon">🎯</span>
+            交互设计
+          </h2>
+          <ul class="design-list">
+            <li>输入框聚焦时有视觉反馈和微动画</li>
+            <li>按钮点击有按压效果和阴影变化</li>
+            <li>表单验证实时提示</li>
+            <li>支持键盘回车快速登录</li>
+            <li>忘记密码链接可点击跳转</li>
+          </ul>
+        </div>
+
+        <div class="design-section">
+          <h2 class="section-title">
+            <span class="section-icon">🎨</span>
+            色彩方案
+          </h2>
+          <div class="color-palette">
+            <div class="color-item">
+              <div class="color-box" style="background: #667eea"></div>
+              <span class="color-name">主色调</span>
+            </div>
+            <div class="color-item">
+              <div class="color-box" style="background: #764ba2"></div>
+              <span class="color-name">辅助色</span>
+            </div>
+            <div class="color-item">
+              <div
+                class="color-box"
+                style="background: rgba(255, 255, 255, 0.2)"
+              ></div>
+              <span class="color-name">毛玻璃</span>
+            </div>
+            <div class="color-item">
+              <div class="color-box" style="background: #fff"></div>
+              <span class="color-name">纯白</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="design-section">
+          <h2 class="section-title">
+            <span class="section-icon">📱</span>
+            移动端适配
+          </h2>
+          <ul class="design-list">
+            <li>375px标准移动端宽度</li>
+            <li>触摸友好的按钮尺寸（最小44px）</li>
+            <li>合适的字体大小和行间距</li>
+            <li>圆角设计符合iOS/Android规范</li>
+            <li>响应式布局适配不同屏幕</li>
+          </ul>
+        </div>
+
+        <div class="design-section">
+          <h2 class="section-title">
+            <span class="section-icon">✨</span>
+            视觉效果
+          </h2>
+          <ul class="design-list">
+            <li>渐变背景营造层次感</li>
+            <li>毛玻璃效果增强现代感</li>
+            <li>微动画提升交互体验</li>
+            <li>阴影效果增强立体感</li>
+            <li>圆角设计更加友好</li>
+          </ul>
+        </div>
+
+        <div class="design-section">
+          <h2 class="section-title">
+            <span class="section-icon">🔧</span>
+            技术特性
+          </h2>
+          <ul class="design-list">
+            <li>纯CSS实现，无需框架依赖</li>
+            <li>CSS3渐变和毛玻璃效果</li>
+            <li>CSS动画和过渡效果</li>
+            <li>响应式设计适配多设备</li>
+            <li>语义化HTML结构</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 登录处理函数
+      function handleLogin() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if (!username || !password) {
+          alert("请填写完整的登录信息");
+          return;
+        }
+
+        // 模拟登录成功
+        alert("登录成功！\n用户名: " + username);
+
+        // 清空输入框
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+      }
+
+      // 回车键登录
+      document.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          handleLogin();
+        }
+      });
+
+      // 输入框聚焦效果
+      document.querySelectorAll(".input-field").forEach((input) => {
+        input.addEventListener("focus", function () {
+          this.parentElement.style.transform = "scale(1.02)";
+        });
+
+        input.addEventListener("blur", function () {
+          this.parentElement.style.transform = "scale(1)";
+        });
+      });
+
+      // 忘记密码链接点击
+      document
+        .querySelector(".forgot-link")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          alert("忘记密码功能开发中...");
+        });
+    </script>
+  </body>
+</html>
