@@ -54,12 +54,12 @@
 	"globalStyle": {
 		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "EasyShop",
-		"navigationBarBackgroundColor": "#667eea",
-		"backgroundColor": "#667eea"
+		"navigationBarBackgroundColor": "#17231d",
+		"backgroundColor": "#f1e8da"
 	},
 	"tabBar": {
 		"color": "#666666",
-		"selectedColor": "#667eea",
+				"selectedColor": "#d15c2e",
 		"backgroundColor": "#ffffff",
 		"borderStyle": "black",
 		"list": [
