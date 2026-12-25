@@ -1,0 +1,4 @@
+{
+  "buildCommand": "pnpm build:h5",
+  "outputDirectory": "dist/build/h5"
+}
