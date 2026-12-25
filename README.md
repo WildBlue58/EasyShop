@@ -10,19 +10,22 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![uni-app](https://img.shields.io/badge/uni--app-4-2f9e57?style=for-the-badge)](https://uniapp.dcloud.net.cn/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express-3c873a?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![在线体验](https://img.shields.io/badge/在线体验-Vercel-E96B3D?style=for-the-badge&logo=vercel&logoColor=white)](https://easy-shop-liart.vercel.app/)
 
 </div>
 
 ---
 
-## 预览
+## 在线演示
+
+打开 **[easy-shop-liart.vercel.app](https://easy-shop-liart.vercel.app/)** 即可直接打开登录页；点击「填入」可使用演示账号 `admin / 123456`。
 
 <p align="center">
-  <img src="./docs/preview/easyshop-desktop.png" alt="EasyShop 登录页桌面端" width="920" />
+  <a href="https://easy-shop-liart.vercel.app/"><img src="./docs/preview/easyshop-desktop.png" alt="EasyShop 登录页桌面端" width="920" /></a>
 </p>
 
 <p align="center">
-  <img src="./docs/preview/easyshop-mobile.png" alt="EasyShop 登录页移动端" width="260" />
+  <a href="https://easy-shop-liart.vercel.app/"><img src="./docs/preview/easyshop-mobile.png" alt="EasyShop 登录页移动端" width="260" /></a>
 </p>
 
 ## 这次 UI/UX 改造
