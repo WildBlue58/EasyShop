@@ -108,6 +108,14 @@ const filteredOrders = computed(() => {
 })
 
 onShow(async () => {
+  try {
+    if (uni.getStorageSync('easyshop_orders_show_all')) {
+      uni.removeStorageSync('easyshop_orders_show_all')
+      activeStatus.value = 'all'
+    }
+  } catch (error) {
+    console.warn('读取订单筛选状态失败:', error)
+  }
   await loadOrderList()
 })
 

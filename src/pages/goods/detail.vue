@@ -160,6 +160,11 @@ const handleBuyNow = async () => {
       ],
       addressId: address?.id ?? ''
     })
+    try {
+      uni.setStorageSync('easyshop_orders_show_all', '1')
+    } catch (error) {
+      console.warn('记录订单筛选状态失败:', error)
+    }
     uni.showToast({
       title: '下单成功',
       icon: 'success'

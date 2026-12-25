@@ -164,6 +164,11 @@ const handleCheckout = async () => {
       })),
       addressId: address?.id ?? ''
     })
+    try {
+      uni.setStorageSync('easyshop_orders_show_all', '1')
+    } catch (error) {
+      console.warn('记录订单筛选状态失败:', error)
+    }
     await clearCart()
     await loadCartList()
     uni.showToast({
