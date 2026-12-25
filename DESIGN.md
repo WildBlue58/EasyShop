@@ -40,6 +40,20 @@ context, not a copied template asset.
   primary login, secondary register, demo fill shortcut.
 - Inputs use persistent visible labels and `autocomplete` values.
 
+## Market Street across the shopping flow
+
+The same warm paper-and-ink system continues beyond authentication:
+
+- Home, goods, cart, order, profile and register pages share the paper
+  `#FFF9EF` / cream `#F1E8DA` canvas, ink `#17231D` headings, and a single
+  vermilion `#E96B3D` action color.
+- Product cards use emoji artwork on warm gradients instead of remote images,
+  so the demo renders completely offline.
+- Every core page exposes one clear next action: empty cart → browse goods,
+  empty search → clear filter, empty orders → browse goods.
+- Order status uses text plus semantic pills (pending, shipped, completed,
+  cancelled), never color alone.
+
 ## Anti-patterns
 
 - Full-screen purple/blue gradients, emoji input icons, oversized rpx-stretched
