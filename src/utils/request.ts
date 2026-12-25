@@ -1,11 +1,14 @@
 import { API_CONFIG, HTTP_STATUS } from '@/config/api'
 import type { ApiResponse } from '@/config/api'
-import { handleApiError, handleNetworkError } from './error'
+import { ApiError, handleApiError, handleNetworkError } from './error'
+import { mockRequest } from '@/mock'
 
 // 请求拦截器
 const requestInterceptor = (options: UniApp.RequestOptions) => {
-  // 添加基础URL
-  options.url = API_CONFIG.BASE_URL + options.url
+  // 演示模式使用内置数据，不发真实网络请求
+  if (!API_CONFIG.USE_MOCK) {
+    options.url = API_CONFIG.BASE_URL + options.url
+  }
   
   // 添加默认请求头
   options.header = {
@@ -31,13 +34,13 @@ const responseInterceptor = (response: UniApp.RequestSuccessCallbackResult): Api
   
   // 处理HTTP状态码
   if (statusCode !== HTTP_STATUS.SUCCESS) {
-    throw new Error(`HTTP错误: ${statusCode}`)
+    throw new ApiError(statusCode, `HTTP错误: ${statusCode}`)
   }
   
   // 处理业务状态码
   const apiResponse = data as ApiResponse
   if (apiResponse.code !== HTTP_STATUS.SUCCESS) {
-    throw new Error(apiResponse.message || '请求失败')
+    throw new ApiError(apiResponse.code, apiResponse.message || '请求失败')
   }
   
   return apiResponse
@@ -56,6 +59,17 @@ export const request = <T = any>(options: UniApp.RequestOptions): Promise<T> => 
       data: interceptedOptions.data,
       header: interceptedOptions.header
     })
+
+    if (API_CONFIG.USE_MOCK) {
+      mockRequest<T>(interceptedOptions)
+        .then(resolve)
+        .catch((error) => {
+          console.error('请求失败:', error)
+          handleApiError(error)
+          reject(error)
+        })
+      return
+    }
     
     uni.request({
       ...interceptedOptions,
