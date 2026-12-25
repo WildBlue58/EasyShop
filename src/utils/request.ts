@@ -1,6 +1,6 @@
 import { API_CONFIG, HTTP_STATUS } from '@/config/api'
 import type { ApiResponse } from '@/config/api'
-import { handleApiError, handleNetworkError, handleServerError } from './error'
+import { handleApiError, handleNetworkError } from './error'
 
 // 请求拦截器
 const requestInterceptor = (options: UniApp.RequestOptions) => {

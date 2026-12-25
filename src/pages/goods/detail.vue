@@ -73,8 +73,10 @@ const productId = ref('')
 onMounted(async () => {
   // 获取路由参数
   const pages = getCurrentPages()
-  const currentPage = pages[pages.length - 1]
-  const options = currentPage.options
+  const currentPage = pages[pages.length - 1] as unknown as {
+    options?: Record<string, string>
+  }
+  const options = currentPage?.options ?? {}
   
   if (options.id) {
     productId.value = options.id
