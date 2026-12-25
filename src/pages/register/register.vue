@@ -1,88 +1,84 @@
 <template>
-  <view class="register-container">
-    <!-- 背景渐变 -->
-    <view class="bg-gradient"></view>
-    
-    <!-- 注册表单 -->
-    <view class="register-content">
-      <!-- Logo区域 -->
-      <view class="logo-section">
-        <view class="logo-container">
-          <view class="logo-icon">E</view>
+  <view class="register-page">
+    <view class="register-shell">
+      <view class="brand-bar">
+        <view class="brand-lockup">
+          <view class="brand-mark">E</view>
+          <view class="brand-copy">
+            <text class="brand-name">EasyShop</text>
+            <text class="brand-note">CURATED DAILY MARKET</text>
+          </view>
         </view>
-        <text class="welcome-text">欢迎加入</text>
-        <text class="subtitle">请注册您的账户</text>
+        <text class="brand-chip">创建新账户</text>
       </view>
 
-      <!-- 表单区域 -->
-      <view class="form-section">
-        <!-- 用户名输入框 -->
-        <view class="input-group" :class="{ 'focused': usernameFocused }">
-          <input 
-            type="text" 
-            class="input-field"
-            placeholder="请输入用户名"
+      <view class="form-panel">
+        <view class="form-heading">
+          <text class="form-title">欢迎加入 EasyShop</text>
+          <text class="form-subtitle">注册后即可同步购物车与订单，把喜欢的日常一次买齐。</text>
+        </view>
+
+        <view class="field">
+          <text class="field-label">账号</text>
+          <input
+            type="text"
+            class="field-input"
+            :class="{ focused: usernameFocused }"
+            placeholder="3 位以上用户名"
             v-model="formData.username"
             @focus="handleFocus('username')"
             @blur="handleBlur('username')"
             @confirm="handleRegister"
           />
-          <text class="input-icon">👤</text>
         </view>
 
-        <!-- 密码输入框 -->
-        <view class="input-group" :class="{ 'focused': passwordFocused }">
-          <input 
-            type="password" 
-            class="input-field"
-            placeholder="请输入密码"
+        <view class="field">
+          <text class="field-label">密码</text>
+          <input
+            type="password"
+            class="field-input"
+            :class="{ focused: passwordFocused }"
+            placeholder="6 位以上密码"
             v-model="formData.password"
             @focus="handleFocus('password')"
             @blur="handleBlur('password')"
             @confirm="handleRegister"
           />
-          <text class="input-icon">🔒</text>
         </view>
 
-        <!-- 确认密码输入框 -->
-        <view class="input-group" :class="{ 'focused': confirmPasswordFocused }">
-          <input 
-            type="password" 
-            class="input-field"
-            placeholder="请确认密码"
+        <view class="field">
+          <text class="field-label">确认密码</text>
+          <input
+            type="password"
+            class="field-input"
+            :class="{ focused: confirmPasswordFocused }"
+            placeholder="请再次输入密码"
             v-model="formData.confirmPassword"
             @focus="handleFocus('confirmPassword')"
             @blur="handleBlur('confirmPassword')"
             @confirm="handleRegister"
           />
-          <text class="input-icon">🔒</text>
         </view>
 
-        <!-- 注册按钮 -->
-        <button 
-          class="register-btn" 
-          :class="{ 'loading': isLoading }"
+        <button
+          class="register-btn"
+          :class="{ loading: isLoading }"
           @click="handleRegister"
           :disabled="isLoading"
         >
-          <text v-if="!isLoading">注册</text>
-          <text v-else>注册中...</text>
+          {{ isLoading ? '注册中...' : '创建账户' }}
         </button>
 
-        <!-- 已有账号登录 -->
         <view class="login-link-section">
-          <text class="login-link" @click="goToLogin">已有账号？立即登录</text>
+          <text class="login-link" @click="goToLogin">已有账号？返回登录</text>
         </view>
 
-        <!-- 测试账号提示 -->
-        <view class="test-account">
-          <text class="test-text">注册成功后可直接登录</text>
+        <view class="tips-box">
+          <text class="tips-title">演示提示</text>
+          <text class="tips-text">内置演示模式下，注册的新账号保存在当前浏览器中，可直接用于登录体验。</text>
         </view>
       </view>
     </view>
-
-    <!-- 底部装饰 -->
-    <view class="bottom-decoration"></view>
   </view>
 </template>
 
@@ -90,7 +86,6 @@
 import { ref, reactive } from 'vue'
 import { register } from '@/api/auth'
 
-// 响应式数据
 const formData = reactive({
   username: '',
   password: '',
@@ -102,7 +97,6 @@ const passwordFocused = ref(false)
 const confirmPasswordFocused = ref(false)
 const isLoading = ref(false)
 
-// 输入框聚焦处理
 const handleFocus = (field: 'username' | 'password' | 'confirmPassword') => {
   if (field === 'username') {
     usernameFocused.value = true
@@ -113,7 +107,6 @@ const handleFocus = (field: 'username' | 'password' | 'confirmPassword') => {
   }
 }
 
-// 输入框失焦处理
 const handleBlur = (field: 'username' | 'password' | 'confirmPassword') => {
   if (field === 'username') {
     usernameFocused.value = false
@@ -124,66 +117,48 @@ const handleBlur = (field: 'username' | 'password' | 'confirmPassword') => {
   }
 }
 
-// 表单验证
+const showTip = (title: string) => {
+  uni.showToast({
+    title,
+    icon: 'none',
+    duration: 2000
+  })
+}
+
 const validateForm = () => {
   if (!formData.username.trim()) {
-    uni.showToast({
-      title: '请输入用户名',
-      icon: 'none',
-      duration: 2000
-    })
+    showTip('请输入用户名')
     return false
   }
 
   if (formData.username.length < 3) {
-    uni.showToast({
-      title: '用户名至少3个字符',
-      icon: 'none',
-      duration: 2000
-    })
+    showTip('用户名至少3个字符')
     return false
   }
 
   if (!formData.password) {
-    uni.showToast({
-      title: '请输入密码',
-      icon: 'none',
-      duration: 2000
-    })
+    showTip('请输入密码')
     return false
   }
 
   if (formData.password.length < 6) {
-    uni.showToast({
-      title: '密码至少6个字符',
-      icon: 'none',
-      duration: 2000
-    })
+    showTip('密码至少6个字符')
     return false
   }
 
   if (!formData.confirmPassword) {
-    uni.showToast({
-      title: '请确认密码',
-      icon: 'none',
-      duration: 2000
-    })
+    showTip('请确认密码')
     return false
   }
 
   if (formData.password !== formData.confirmPassword) {
-    uni.showToast({
-      title: '两次密码输入不一致',
-      icon: 'none',
-      duration: 2000
-    })
+    showTip('两次密码输入不一致')
     return false
   }
 
   return true
 }
 
-// 注册处理
 const handleRegister = async () => {
   if (!validateForm()) {
     return
@@ -192,32 +167,27 @@ const handleRegister = async () => {
   isLoading.value = true
 
   try {
-    // 调用注册API
     await register({
       username: formData.username,
       password: formData.password,
       confirmPassword: formData.confirmPassword
     })
-    
-    // 注册成功提示
+
     uni.showToast({
       title: '注册成功！',
       icon: 'success',
       duration: 2000
     })
 
-    // 清空表单
     formData.username = ''
     formData.password = ''
     formData.confirmPassword = ''
 
-    // 跳转到登录页
     setTimeout(() => {
       uni.navigateTo({
         url: '/pages/login/login'
       })
     }, 2000)
-
   } catch (error: any) {
     uni.showToast({
       title: error.message || '注册失败，请重试',
@@ -229,7 +199,6 @@ const handleRegister = async () => {
   }
 }
 
-// 跳转到登录页
 const goToLogin = () => {
   uni.navigateTo({
     url: '/pages/login/login'
@@ -238,236 +207,188 @@ const goToLogin = () => {
 </script>
 
 <style scoped>
-.register-container {
+.register-page {
   min-height: 100vh;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: clamp(18px, 4vw, 56px);
+  background:
+    linear-gradient(180deg, rgba(255, 250, 241, 0.7), transparent 42%),
+    #f1e8da;
+  color: #17231d;
+  box-sizing: border-box;
 }
 
-.bg-gradient {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  z-index: 1;
-}
-
-.register-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 120rpx 60rpx 80rpx;
-  position: relative;
-  z-index: 2;
-}
-
-/* Logo区域 */
-.logo-section {
-  text-align: center;
-  margin-bottom: 100rpx;
-}
-
-.logo-container {
-  width: 160rpx;
-  height: 160rpx;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 40rpx;
-  margin: 0 auto 40rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(20rpx);
-  border: 2rpx solid rgba(255, 255, 255, 0.3);
-}
-
-.logo-icon {
-  width: 80rpx;
-  height: 80rpx;
-  background: #fff;
-  border-radius: 20rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40rpx;
-  color: #667eea;
-  font-weight: bold;
-}
-
-.welcome-text {
-  color: #fff;
-  font-size: 56rpx;
-  font-weight: 600;
-  margin-bottom: 16rpx;
-  display: block;
-}
-
-.subtitle {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 32rpx;
-  display: block;
-}
-
-/* 表单区域 */
-.form-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 40rpx;
-}
-
-.input-group {
-  position: relative;
-  transition: all 0.3s ease;
-}
-
-.input-group.focused {
-  transform: scale(1.02);
-}
-
-.input-field {
-  width: 100%;
-  padding: 36rpx 40rpx;
-  border: none;
-  border-radius: 30rpx;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(20rpx);
-  color: #fff;
-  font-size: 32rpx;
-  transition: all 0.3s ease;
-  border: 2rpx solid rgba(255, 255, 255, 0.2);
-}
-
-.input-field::placeholder {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.input-group.focused .input-field {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-4rpx);
-  box-shadow: 0 16rpx 50rpx rgba(0, 0, 0, 0.15);
-}
-
-.input-icon {
-  position: absolute;
-  right: 40rpx;
-  top: 50%;
-  transform: translateY(-50%);
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 36rpx;
-}
-
-/* 注册按钮 */
-.register-btn {
-  width: 100%;
-  padding: 36rpx;
-  border: none;
-  border-radius: 30rpx;
-  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
-  color: #667eea;
-  font-size: 36rpx;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  margin-top: 40rpx;
-  box-shadow: 0 16rpx 50rpx rgba(0, 0, 0, 0.15);
-  position: relative;
+.register-shell {
+  width: min(560px, 100%);
+  margin: 0 auto;
   overflow: hidden;
+  border: 1px solid rgba(25, 37, 31, 0.14);
+  border-radius: 24px;
+  background: #fffaf1;
+  box-shadow: 0 28px 80px rgba(25, 37, 31, 0.12);
 }
 
-.register-btn:active {
-  transform: translateY(-6rpx);
-  box-shadow: 0 24rpx 70rpx rgba(0, 0, 0, 0.2);
+.brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px clamp(20px, 4vw, 36px);
+  background: #17231d;
+  color: #f7eedf;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px 12px 12px 3px;
+  background: #ee6b3d;
+  color: #17231d;
+  font-family: "DM Serif Display", "Iowan Old Style", serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: "DM Serif Display", "Iowan Old Style", serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.brand-note {
+  margin-top: 5px;
+  color: rgba(247, 238, 223, 0.62);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.brand-chip {
+  padding: 7px 12px;
+  border: 1px solid rgba(247, 238, 223, 0.22);
+  border-radius: 999px;
+  color: rgba(247, 238, 223, 0.86);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(24px, 5vw, 40px);
+}
+
+.form-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.form-title {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.form-subtitle {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(23, 35, 29, 0.62);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #17231d;
+}
+
+.field-input {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d7cdbd;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #17231d;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.field-input.focused {
+  border-color: #e96b3d;
+  box-shadow: 0 0 0 3px rgba(233, 107, 61, 0.18);
+}
+
+.register-btn {
+  height: 50px;
+  line-height: 50px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 12px;
+  background: #e96b3d;
+  color: #17231d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.register-btn::after {
+  border: none;
 }
 
 .register-btn.loading {
-  opacity: 0.8;
-  pointer-events: none;
+  opacity: 0.7;
 }
 
-/* 登录链接 */
 .login-link-section {
   text-align: center;
-  margin-top: 40rpx;
 }
 
 .login-link {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 28rpx;
-  transition: color 0.3s ease;
+  color: #b54c22;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.login-link:active {
-  color: #fff;
+.tips-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px dashed #d7cdbd;
+  border-radius: 12px;
+  background: #fbf3e6;
 }
 
-/* 测试账号提示 */
-.test-account {
-  text-align: center;
-  margin-top: 60rpx;
-  padding: 20rpx;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 20rpx;
-  backdrop-filter: blur(10rpx);
+.tips-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a5a12;
 }
 
-.test-text {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 24rpx;
+.tips-text {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(23, 35, 29, 0.62);
 }
-
-/* 底部装饰 */
-.bottom-decoration {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 200rpx;
-  background: linear-gradient(to top, rgba(255, 255, 255, 0.1), transparent);
-  border-radius: 60rpx 60rpx 0 0;
-  z-index: 1;
-}
-
-/* 动画效果 */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(60rpx);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.logo-section {
-  animation: fadeInUp 0.8s ease-out;
-}
-
-.input-group:nth-child(1) {
-  animation: fadeInUp 0.8s ease-out 0.1s both;
-}
-
-.input-group:nth-child(2) {
-  animation: fadeInUp 0.8s ease-out 0.2s both;
-}
-
-.input-group:nth-child(3) {
-  animation: fadeInUp 0.8s ease-out 0.3s both;
-}
-
-.register-btn {
-  animation: fadeInUp 0.8s ease-out 0.4s both;
-}
-
-.login-link-section {
-  animation: fadeInUp 0.8s ease-out 0.5s both;
-}
-
-.test-account {
-  animation: fadeInUp 0.8s ease-out 0.6s both;
-}
-</style> 
+</style>
